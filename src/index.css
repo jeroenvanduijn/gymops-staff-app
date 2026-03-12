@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* GymOps Primary Button */
+  .btn-primary {
+    @apply bg-black hover:bg-cinnabar text-white font-bold py-4 px-10 rounded-none shadow-lg transition-all duration-300 uppercase tracking-widest text-sm;
+  }
+
+  /* GymOps Secondary Button */
+  .btn-secondary {
+    @apply bg-transparent hover:bg-black hover:text-white text-black border-2 border-black font-bold py-4 px-10 rounded-none transition-all duration-300 uppercase tracking-widest text-sm;
+  }
+
+  /* Accent Button - Jonquil */
+  .btn-accent {
+    @apply bg-jonquil hover:bg-cinnabar hover:text-white text-black font-bold py-4 px-10 rounded-none shadow-lg transition-all duration-300 uppercase tracking-widest text-sm;
+  }
+
+  .card {
+    @apply bg-white rounded-none shadow-lg p-8;
+  }
+
+  .chalk-background {
+    background-color: #f5f5f5;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9), transparent 60%),
+      radial-gradient(circle at 80% 0%, rgba(247, 203, 21, 0.12), transparent 55%),
+      linear-gradient(135deg, rgba(17, 17, 17, 0.03) 25%, transparent 25%, transparent 50%, rgba(17, 17, 17, 0.03) 50%, rgba(17, 17, 17, 0.03) 75%, transparent 75%, transparent);
+    background-size: 140px 140px, 220px 220px, 28px 28px;
+  }
+
+  .task-item {
+    @apply flex items-start gap-4 p-4 bg-white rounded-lg border-2 border-gray-200 hover:border-cinnabar-300 transition-colors;
+  }
+
+  .task-item.completed {
+    @apply border-verdigris-300 bg-verdigris-50;
+  }
+
+  /* CFL Diamond Grid Pattern - 45° rotation */
+  .diamond-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .diamond-grid::before,
+  .diamond-grid::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 2px solid currentColor;
+    opacity: 0.08;
+    transform: rotate(45deg);
+  }
+
+  .diamond-grid::before {
+    top: -100px;
+    right: -100px;
+  }
+
+  .diamond-grid::after {
+    bottom: -100px;
+    left: -100px;
+  }
+
+  /* GymOps Diagonal Color Block */
+  .diagonal-block {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+  }
+
+  /* GymOps Brand Typography Styles */
+  .cfl-hero-text {
+    @apply font-display font-extrabold text-5xl md:text-6xl lg:text-7xl uppercase tracking-tight leading-none;
+  }
+
+  .cfl-subheading {
+    @apply font-heading font-bold text-lg md:text-xl uppercase tracking-wider;
+  }
+
+  .cfl-body {
+    @apply font-body font-normal text-base leading-relaxed;
+  }
+}
+
+/* Custom animations */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out forwards;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Pull to refresh styles */
+.ptr-loading {
+  transition: transform 0.2s ease-out;
+}
+
+/* Swipe transition */
+.swipe-transition {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Safe area padding for iOS */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .pt-safe {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+}
